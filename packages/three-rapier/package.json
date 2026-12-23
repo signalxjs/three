@@ -18,7 +18,7 @@
     ],
     "sideEffects": false,
     "scripts": {
-        "build": "vite build && vite build --mode prod-dist && tsgo --emitDeclarationOnly",
+        "build": "vite build && vite build --mode prod-dist && tsc --emitDeclarationOnly",
         "dev": "vite build --watch"
     },
     "keywords": [
@@ -54,17 +54,17 @@
         "three": ">=0.160.0"
     },
     "devDependencies": {
-        "@dimforge/rapier3d-compat": "^0.20.0",
+        "@dimforge/rapier3d-compat": "^0.21.0",
         "@sigx/reactivity": "catalog:",
         "@sigx/runtime-core": "catalog:",
         "@sigx/three-runtime": "workspace:^",
         "@sigx/three": "workspace:^",
         "@sigx/vite": "catalog:",
-        "@types/node": "^22.0.0",
-        "@types/three": "^0.185.4",
-        "three": "^0.186.0",
-        "typescript": "^6.0.3",
-        "vite": "^8.0.11"
+        "@types/node": "^26.6.12",
+        "@types/three": "^0.186.0",
+        "three": "^0.186.1",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.5"
     },
     "publishConfig": {
         "access": "public"

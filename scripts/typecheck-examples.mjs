@@ -44,9 +44,9 @@ for (const dir of examples) {
         continue;
     }
     // A full --noEmit pass is what CI runs anyway. Both streams are captured:
-    // tsgo may report diagnostics (incl. the TS18003 empty-program case this
+    // tsc may report diagnostics (incl. the TS18003 empty-program case this
     // guards against) on either.
-    const result = spawnSync('pnpm', ['exec', 'tsgo', '--noEmit', '-p', tsconfig], {
+    const result = spawnSync('pnpm', ['exec', 'tsc', '--noEmit', '-p', tsconfig], {
         cwd: repoRoot,
         encoding: 'utf-8',
         shell: true

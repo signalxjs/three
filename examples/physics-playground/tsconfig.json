@@ -12,7 +12,7 @@
         "../../env.d.ts"
     ],
     // The root config excludes `examples`; inheriting that would empty this
-    // program (tsgo passes on TS18003). Override it.
+    // program (tsc passes on TS18003). Override it.
     "exclude": [
         "node_modules",
         "**/dist"
