@@ -8,7 +8,7 @@
  * renderer is loaded (`@sigx/runtime-dom` in a `<Canvas>` app), so no key may
  * collide — `catalog.test.ts` sweeps the three namespace for that.
  *
- * A `.ts` module (not `.d.ts`) so tsgo emits `dist/jsx-types.d.ts`, and
+ * A `.ts` module (not `.d.ts`) so tsc emits `dist/jsx-types.d.ts`, and
  * `index.ts`'s side-effect import keeps it reachable from the package's
  * `types` entry.
  *
