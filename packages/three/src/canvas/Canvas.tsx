@@ -16,7 +16,7 @@
 //   the workspace path aliases would otherwise compile it under its own
 //   `jsxImportSource: "sigx"`, which does not resolve from here.
 /// <reference types="@sigx/runtime-dom" />
-import { effect, toRaw } from '@sigx/reactivity';
+import { effect, toRaw, watch } from '@sigx/reactivity';
 import { component, Fragment, jsx, useAppContext, type Define, type JSXElement } from '@sigx/runtime-core';
 import type { ComponentSetupContext } from '@sigx/runtime-core/internals';
 import {
@@ -74,11 +74,19 @@ function wrapperAttrs(props: Record<string, unknown>): Record<string, unknown> {
     return rest;
 }
 
+/** The ratio for a `dpr` prop: the same rule as `createRoot`'s. */
+function pixelRatio(dpr: number | [number, number] | undefined): number {
+    if (typeof dpr === 'number') return dpr;
+    const [min, max] = dpr ?? [1, 2];
+    return Math.min(Math.max(globalThis.devicePixelRatio ?? 1, min), max);
+}
+
 export const Canvas = component<CanvasProps>((ctx) => {
     const { props, slots } = ctx;
     let canvasEl: HTMLCanvasElement | null = null;
     let root: ThreeRoot | null = null;
     let stopRender: (() => void) | null = null;
+    let options: RootOptions = {};
     // Resolved during setup, where the DOM tree's context is current.
     const appContext = useAppContext();
 
@@ -96,7 +104,7 @@ export const Canvas = component<CanvasProps>((ctx) => {
     ctx.onMounted(() => {
         if (canvasEl === null || root !== null) return;
         // Component props are deep-proxied; three objects must reach the root raw.
-        const options: RootOptions = {
+        options = {
             camera: toRaw(props.camera) as RootOptions['camera'],
             gl: toRaw(props.gl) as GlOption | undefined,
             scene: toRaw(props.scene) as Scene | undefined,
@@ -114,6 +122,16 @@ export const Canvas = component<CanvasProps>((ctx) => {
         });
         stopRender = () => runner.stop();
         props.onCreated?.(r.store, r);
+    });
+
+    // The two options an app changes while it runs (#44). The others are read
+    // once, on mount.
+    watch(() => props.frameloop, (mode) => root?.store.setFrameloop(mode ?? 'always'));
+    watch(() => props.dpr, (dpr) => {
+        if (root === null) return;
+        const { store } = root;
+        options.dpr = toRaw(dpr) as RootOptions['dpr']; // the root reads it again on a resize
+        store.setSize(store.size.width, store.size.height, pixelRatio(options.dpr));
     });
 
     ctx.onUnmounted(() => {

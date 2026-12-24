@@ -80,6 +80,9 @@ services freely.
 | `onCreated(state, root)` | After the root exists |
 | `ref` | `CanvasApi`: `root`, `store`, `invalidate()`, `advance()` |
 
+`frameloop` and `dpr` can change while the canvas is there. The other options are
+read once, on mount.
+
 Inside: `useThree()`, `useFrame()`, `useFixedUpdate()`, `useSize()`,
 `objectRef()` and every three element — see the
 [`@sigx/three-runtime` README](../three-runtime) for elements, props, `args`,

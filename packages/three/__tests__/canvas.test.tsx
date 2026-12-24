@@ -171,6 +171,41 @@ describe('<Canvas>', () => {
         expect(a.root).toBeNull();
     });
 
+    it('follows frameloop and dpr after mount (#44)', () => {
+        const gl = fakeGL();
+        const ratios: number[] = [];
+        gl.setPixelRatio = (ratio: number) => { ratios.push(ratio); };
+        const opts = signal<{ loop?: 'always' | 'demand' | 'never'; dpr?: number | [number, number] }>({ loop: 'never', dpr: 1 });
+        let api: CanvasApi | null = null;
+        const App = component(() => () => (
+            <Canvas gl={gl} frameloop={opts.loop} dpr={opts.dpr} ref={(a: CanvasApi | null) => { api = a; }} />
+        ));
+        const app = mountApp(<App />);
+        const store = api!.store!;
+        expect(store.frameloop).toBe('never');
+        opts.loop = 'demand';
+        expect(store.frameloop).toBe('demand');
+        expect(store.reactive.frameloop).toBe('demand');
+        opts.loop = undefined;
+        expect(store.frameloop).toBe('always');
+
+        opts.dpr = 3;
+        expect(store.size.dpr).toBe(3);
+        expect(store.reactive.dpr).toBe(3);
+        expect(ratios.at(-1)).toBe(3);
+        opts.dpr = [2, 4]; // the test screen has 1
+        expect(store.size.dpr).toBe(2);
+        opts.dpr = undefined;
+        expect(store.size.dpr).toBe(1);
+
+        // A mode set by hand stays until the prop changes.
+        store.setFrameloop('never');
+        opts.dpr = 2;
+        expect(store.frameloop).toBe('never');
+        app.unmount();
+        expect(() => { opts.loop = 'demand'; opts.dpr = 1; }).not.toThrow();
+    });
+
     it('onCreated fires exactly once, after the root exists on mount', () => {
         const spy = vi.fn();
         const App = component(() => () => <Canvas gl={fakeGL()} frameloop="never" onCreated={spy} />);
