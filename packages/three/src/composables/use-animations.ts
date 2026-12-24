@@ -1,8 +1,8 @@
 import { AnimationMixer, LoopRepeat, type AnimationAction, type AnimationClip, type Object3D } from 'three';
-import { useThree, type ObjectRef } from '@sigx/three-runtime';
+import { useThree } from '@sigx/three-runtime';
 import { tryOnDispose } from '../shared/scope.js';
 import { toValue } from '../shared/to-value.js';
-import type { MaybeSignal } from '../shared/types.js';
+import type { MaybeSignal, ObjectSource } from '../shared/types.js';
 
 export interface PlayOptions {
     /** Cross-fade from the currently playing action, in seconds. */
@@ -39,7 +39,7 @@ export interface Animations {
  * useFrame(() => { if (input.isDown('run')) anims.play('Run', { fade: 0.2 }); else anims.play('Idle', { fade: 0.2 }); });
  * ```
  */
-export function useAnimations(clips: MaybeSignal<AnimationClip[]>, root: ObjectRef<Object3D> | MaybeSignal<Object3D | null | undefined>): Animations {
+export function useAnimations(clips: MaybeSignal<AnimationClip[]>, root: ObjectSource): Animations {
     const state = useThree();
     let mixer: AnimationMixer | null = null;
     let rootObject: Object3D | null = null;
@@ -49,7 +49,7 @@ export function useAnimations(clips: MaybeSignal<AnimationClip[]>, root: ObjectR
     let currentAction: AnimationAction | null = null;
 
     const readRoot = (): Object3D | null => {
-        if (typeof root === 'function' && 'current' in root) return (root as ObjectRef<Object3D>).current;
+        if (typeof root === 'function' && 'current' in root) return (root as { readonly current: Object3D | null }).current;
         return toValue(root as MaybeSignal<Object3D | null | undefined>) ?? null;
     };
 

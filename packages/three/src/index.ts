@@ -47,7 +47,7 @@ export { useAnimations } from './composables/use-animations.js';
 export type { Animations, PlayOptions } from './composables/use-animations.js';
 
 // ---- shared vocabulary ---------------------------------------------------------
-export type { MaybeSignal, ReadSignal, Stop } from './shared/types.js';
+export type { MaybeSignal, ObjectSource, ReadSignal, Stop } from './shared/types.js';
 export { toValue } from './shared/to-value.js';
 
 // ---- the renderer's own API, so an app needs one import ------------------------

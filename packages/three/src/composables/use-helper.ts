@@ -1,10 +1,10 @@
 import { signal, watch } from '@sigx/reactivity';
-import { useThree, type ObjectRef } from '@sigx/three-runtime';
+import { useThree } from '@sigx/three-runtime';
 import type { Object3D } from 'three';
 import { frameHook } from '../shared/frame-hook.js';
 import { tryOnDispose } from '../shared/scope.js';
 import { toValue } from '../shared/to-value.js';
-import type { MaybeSignal, ReadSignal } from '../shared/types.js';
+import type { MaybeSignal, ObjectSource, ReadSignal } from '../shared/types.js';
 
 type HelperCtor<H extends Object3D> = new (target: any, ...args: any[]) => H;
 
@@ -21,7 +21,7 @@ type HelperCtor<H extends Object3D> = new (target: any, ...args: any[]) => H;
  * ```
  */
 export function useHelper<H extends Object3D>(
-    target: ObjectRef<Object3D> | MaybeSignal<Object3D | null | undefined>,
+    target: ObjectSource,
     Helper: HelperCtor<H>,
     ...args: unknown[]
 ): ReadSignal<H | null> {
@@ -31,7 +31,7 @@ export function useHelper<H extends Object3D>(
     let current: H | null = null;
 
     const read = (): Object3D | null => {
-        if (typeof target === 'function' && 'current' in target) return (target as ObjectRef<Object3D>).current;
+        if (typeof target === 'function' && 'current' in target) return (target as { readonly current: Object3D | null }).current;
         return toValue(target as MaybeSignal<Object3D | null | undefined>) ?? null;
     };
 
