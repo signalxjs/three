@@ -211,4 +211,24 @@ describe('pointer events', () => {
         target.dispatchEvent(Object.assign(new Event('click'), CENTER));
         expect(onClick).toHaveBeenCalledTimes(1);
     });
+
+    it('measures the canvas on each event, so a scrolled page still hits (#42)', () => {
+        const onClick = vi.fn();
+        const t = planeRoot({ onClick });
+        // The harness root has no canvas: give it one that sits below the fold.
+        const rect = { left: 20, top: 1000, width: 800, height: 600 };
+        (t.state as { canvas: unknown }).canvas = { getBoundingClientRect: () => rect };
+        t.root.events!.handle('click', { clientX: 420, clientY: 1300 });
+        expect(onClick).toHaveBeenCalledTimes(1);
+        rect.top = 100; // scrolled by 900px: no resize, no new size
+        t.root.events!.handle('click', { clientX: 420, clientY: 400 });
+        expect(onClick).toHaveBeenCalledTimes(2);
+        expect(t.state.size.top).toBe(100);
+        // Drawn at half size by a CSS transform.
+        rect.width = 400;
+        rect.height = 300;
+        t.root.events!.handle('click', { clientX: 220, clientY: 250 });
+        expect(onClick).toHaveBeenCalledTimes(3);
+        t.unmount();
+    });
 });

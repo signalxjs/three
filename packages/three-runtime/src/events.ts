@@ -6,9 +6,9 @@
  * the root's compact list of interactive objects — only those are raycast.
  *
  * Dispatch side (`createEventManager`): one set of listeners on the canvas per
- * root; on a native event the pointer is projected to NDC from the cached
- * size, the interactive objects are raycast once, and the hits bubble up the
- * `__sigx` parent chain (deduped per event object) until `stopPropagation()`.
+ * root; on a native event the pointer is projected to NDC from the canvas's
+ * place on the page, the interactive objects are raycast once, and the hits
+ * bubble up the `__sigx` parent chain (deduped per event object) until `stopPropagation()`.
  * Hover (`over`/`out`/`enter`/`leave`) is tracked in reused sets. Nothing runs
  * per frame — only per native event.
  */
@@ -234,6 +234,18 @@ export function createEventManager(root: ThreeRoot, options: EventsOptions): Eve
 
     function project(native: NativePointerLike): void {
         const size = state.size;
+        // Measured per native event: scrolling, or content growing above the
+        // canvas, moves it without a resize (#42).
+        const rect = state.canvas?.getBoundingClientRect?.();
+        if (rect && rect.width > 0 && rect.height > 0) {
+            size.left = rect.left;
+            size.top = rect.top;
+            state.pointer.set(
+                ((native.clientX - rect.left) / rect.width) * 2 - 1,
+                -((native.clientY - rect.top) / rect.height) * 2 + 1
+            );
+            return;
+        }
         state.pointer.set(
             ((native.clientX - size.left) / size.width) * 2 - 1,
             -((native.clientY - size.top) / size.height) * 2 + 1

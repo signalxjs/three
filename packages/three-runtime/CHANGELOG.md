@@ -6,6 +6,10 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Pointer events hit the right object after the page has scrolled, and on a canvas scaled with CSS (#42). The place of the canvas on the page was only measured when it changed its size; it is measured on each pointer event now.
+
 ### Added
 
 - The renderer core on `createRenderer` from `@sigx/runtime-core`: `ThreeNode`
