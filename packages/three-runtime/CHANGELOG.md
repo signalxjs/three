@@ -6,9 +6,13 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-24
+
 ### Fixed
 
 - Pointer events hit the right object after the page has scrolled, and on a canvas scaled with CSS (#42). The place of the canvas on the page was only measured when it changed its size; it is measured on each pointer event now.
+
+## [0.1.0] - 2026-09-18
 
 ### Added
 

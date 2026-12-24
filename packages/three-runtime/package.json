@@ -1,6 +1,6 @@
 {
     "name": "@sigx/three-runtime",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "three.js renderer for SignalX — scene-graph host ops, frame loop, raycast pointer events and JSX intrinsics",
     "type": "module",
     "main": "./dist/index.js",

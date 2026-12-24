@@ -6,10 +6,14 @@ All notable changes to `@sigx/three` are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-24
+
 ### Fixed
 
 - `<Canvas>` follows `frameloop` and `dpr` when they change (#44). It read them once, on mount, like the other options.
 - `useHelper` and `useAnimations` accept an `objectRef` of any object type, such as `objectRef<DirectionalLight>()` (#43). The type allowed only `ObjectRef<Object3D>`. New type `ObjectSource` for what they take.
+
+## [0.1.0] - 2026-09-18
 
 ### Added
 
