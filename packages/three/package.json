@@ -1,6 +1,6 @@
 {
     "name": "@sigx/three",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "three.js for SignalX apps — <Canvas>, useFrame/useThree, asset loading, input and instancing composables on top of @sigx/three-runtime",
     "type": "module",
     "main": "./dist/index.js",

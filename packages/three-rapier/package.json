@@ -1,6 +1,6 @@
 {
     "name": "@sigx/three-rapier",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Rapier physics for @sigx/three — <Physics>, <RigidBody>, <Collider>, collision events and a debug renderer on a fixed-timestep loop",
     "type": "module",
     "main": "./dist/index.js",

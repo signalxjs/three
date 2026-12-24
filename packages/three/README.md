@@ -11,10 +11,6 @@ This is a companion library like `@sigx/router` or `@sigx/store`: you keep
 `jsxImportSource: "sigx"` and import `component`/`signal` from `sigx`. The
 three.js intrinsic elements merge into the same JSX table as the DOM ones.
 
-> 🚧 Pre-release. Asset loading, input and instancing composables and the
-> physics package land in the follow-up PRs tracked from
-> [signalxjs/three#1](https://github.com/signalxjs/three/issues/1).
-
 ## Install
 
 ```bash

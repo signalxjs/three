@@ -6,6 +6,14 @@ follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-24
+
+### Changed
+
+- Released together with `@sigx/three` 0.1.1. No source changes in this package.
+
+## [0.1.0] - 2026-09-18
+
 ### Added
 
 - `<Physics>`: lazy Rapier init, world + event queue, children gated on
