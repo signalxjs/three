@@ -49,11 +49,11 @@
         "@types/three": "^0.186.0",
         "@vitest/coverage-v8": "^4.1.12",
         "happy-dom": "^20.14.6",
-        "oxlint": "^1.99.0",
+        "oxlint": "^1.100.0",
         "size-limit": "^11.2.0",
         "three": "^0.186.1",
         "typescript": "^7.0.2",
-        "vite": "^8.4.5",
+        "vite": "^8.4.6",
         "vitest": "^4.1.12"
     },
     "keywords": [
