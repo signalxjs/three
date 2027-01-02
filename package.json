@@ -48,7 +48,7 @@
         "@types/node": "^26.6.12",
         "@types/three": "^0.188.0",
         "@vitest/coverage-v8": "^4.1.12",
-        "happy-dom": "^20.14.6",
+        "happy-dom": "^21.0.4",
         "oxlint": "^1.100.0",
         "size-limit": "^11.2.0",
         "three": "^0.188.0",
